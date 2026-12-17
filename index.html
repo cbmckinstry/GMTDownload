@@ -132,7 +132,10 @@
       var m = /-(mac-arm64|mac-x64|windows|linux)\.zip$/.exec(a.name);
       if (m) assets[m[1]] = a;
     });
+    var mac = picks.indexOf("mac-arm64") >= 0 || picks.indexOf("mac-x64") >= 0;
     picks = picks.filter(function (k) { return assets[k]; });
+    // An Apple Silicon build can arrive after the rest; until then the Intel one runs there too (under Rosetta).
+    if (!picks.length && mac && assets["mac-x64"]) picks = ["mac-x64"];
     if (!picks.length) return;     // keep the plain link to the release
     var box = document.getElementById("buttons");
     box.innerHTML = "";
